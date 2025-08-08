@@ -1,16 +1,16 @@
 {
   "name": "kailey-bot",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "Rahul Murali",
-  "license": "Unilicense",
+  "keywords": ["discord-bot"],
+  "author": "Vince",
   "description": "",
   "dependencies": {
-    "discord.js": "^14.21.0"
+    "discord.js": "^14.21.0",
+    "dotenv": "^17.2.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
