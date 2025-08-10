@@ -1,5 +1,5 @@
 module.exports = (existingCommand, localCommand) => {
-  const distinctChoices = (existingChoices, localChoices) => {
+  const areChoicesDifferent = (existingChoices, localChoices) => {
     for (const localChoice of localChoices) {
       const existingChoice = existingChoices?.find(
         (choice) => choice.name === localChoice.name
@@ -16,7 +16,7 @@ module.exports = (existingCommand, localCommand) => {
     return false;
   };
 
-  const distinctOptions = (existingOptions, localOptions) => {
+  const areOptionsDifferent = (existingOptions, localOptions) => {
     for (const localOption of localOptions) {
       const existingOption = existingOptions?.find(
         (option) => option.name === localOption.name
@@ -32,7 +32,7 @@ module.exports = (existingCommand, localCommand) => {
         (localOption.required || false) !== existingOption.required ||
         (localOption.choices?.length || 0) !==
           (existingOption.choices?.length || 0) ||
-        distinctChoices(localOption.choices || [], existingOption.choices || [])
+        areChoicesDifferent(localOption.choices || [], existingOption.choices || [])
       ) {
         return true;
       }
@@ -43,7 +43,7 @@ module.exports = (existingCommand, localCommand) => {
   if (
     existingCommand.description !== localCommand.description ||
     existingCommand.options?.length !== (localCommand.options?.length || 0) ||
-    distinctOptions(existingCommand.options, localCommand.options || [])
+    areOptionsDifferent(existingCommand.options, localCommand.options || [])
   ) {
     return true;
   }

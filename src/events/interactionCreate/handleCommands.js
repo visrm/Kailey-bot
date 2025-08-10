@@ -16,7 +16,7 @@ module.exports = async (client, interaction) => {
     if (commandObject.devOnly) {
       if (!developers.includes(interaction.member.id)) {
         interaction.reply({
-          content: 'Only developers are allowed to run this command.',
+          content: "Only developers are allowed to run this command.",
           ephemeral: true,
         });
         return;
@@ -26,7 +26,7 @@ module.exports = async (client, interaction) => {
     if (commandObject.testOnly) {
       if (!(interaction.guide.id === testServer)) {
         interaction.reply({
-          content: 'Commands allowed only on test servers.',
+          content: "Commands allowed only on test servers.",
           ephemeral: true,
         });
         return;
@@ -37,7 +37,7 @@ module.exports = async (client, interaction) => {
       for (const permission of commandObject.permissionsRequired) {
         if (!interaction.member.permissions.has(permission)) {
           interaction.reply({
-            content: 'User has insufficient permissions.',
+            content: "User has insufficient permissions.",
             ephemeral: true,
           });
           break;
@@ -61,6 +61,6 @@ module.exports = async (client, interaction) => {
 
     await commandObject.callback(client, interaction);
   } catch (error) {
-    console.log(`Internal Server Error: ${error}`);
+    console.log(`Commands Handle Error: ${error}`);
   }
 };

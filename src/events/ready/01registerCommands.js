@@ -1,5 +1,5 @@
 const { testServer } = require("../../../config.json");
-const distinctCommands = require("../../utils/distinctCommands.js");
+const areCommandsDifferent = require("../../utils/areCommandsDifferent.js");
 const getApplicationCommands = require("../../utils/getApplicationCommands.js");
 const getLocalCommands = require("../../utils/getLocaleCommands.js");
 
@@ -26,7 +26,7 @@ module.exports = async (client) => {
           continue;
         }
 
-        if (distinctCommands(existingCommand, localCommand)) {
+        if (areCommandsDifferent(existingCommand, localCommand)) {
           await applicationCommands.edit(existingCommand.id, {
             description,
             options,
@@ -52,6 +52,6 @@ module.exports = async (client) => {
       }
     }
   } catch (error) {
-    console.log(`Internal Server Error: ${error}`);
+    console.log(`Commands Register Error: ${error}`);
   }
 };

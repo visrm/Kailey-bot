@@ -1,9 +1,7 @@
 // Require the necessary discord.js classes
-const { Client, IntentsBitField } = require("discord.js");
+const { Client, IntentsBitField, Partials, Collection } = require("discord.js");
 const eventHandler = require("./src/handlers/eventHandler.js");
-
-const dotenv = require("dotenv");
-dotenv.config({});
+require("dotenv").config({});
 
 // Create a new client instance
 const client = new Client({
@@ -13,7 +11,15 @@ const client = new Client({
     IntentsBitField.Flags.MessageContent,
     IntentsBitField.Flags.GuildMembers,
   ],
+  partials: [
+    Partials.GuildMember,
+    Partials.Channel,
+    Partials.Message,
+    Partials.User,
+  ],
 });
+
+client.commands = new Collection();
 
 eventHandler(client);
 
