@@ -10,12 +10,14 @@ const {
   ComponentType,
   StringSelectMenuBuilder,
   Colors,
+  PermissionFlagsBits,
 } = require("discord.js");
 
 module.exports = {
-  name: "pingable-event",
+  name: "announce-event",
   description: "Create event announcement embeds with pings.",
   deleted: false,
+  devsOnly: true,
   options: [
     {
       name: "embed-title",
@@ -37,12 +39,18 @@ module.exports = {
     },
     {
       name: "host",
-      description: "The event host mention",
+      description: "The events' host user",
       type: ApplicationCommandOptionType.User,
       required: true,
     },
   ],
-  devsOnly: true,
+  botPermissions: [
+    PermissionFlagsBits.ViewChannel,
+    PermissionFlagsBits.MentionEveryone,
+    PermissionFlagsBits.EmbedLinks,
+    PermissionFlagsBits.AttachFiles,
+    PermissionFlagsBits.SendMessages,
+  ],
   callback: async (client, interaction) => {
     const embedTitle = interaction.options.get("embed-title").value;
     const pingRole = interaction.options.get("ping").value;
@@ -93,8 +101,7 @@ module.exports = {
     const eventImage = new TextInputBuilder({
       customId: "event-image",
       label: "Enter Image Link",
-      placeholder:
-        "https://media.discordapp.net/attachments/945098723422244914/1397037350248386743/IMG_20250722_073711.jpg?ex=...",
+      placeholder: "https://media.discordapp.net/attachments/...",
       style: TextInputStyle.Short,
     });
 

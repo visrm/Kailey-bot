@@ -19,12 +19,9 @@ module.exports = {
       type: ApplicationCommandOptionType.String,
     },
   ],
-  permissionsRequired: [
-    PermissionFlagsBits.BanMembers,
-    PermissionFlagsBits.Administrator,
-  ],
+  permissionsRequired: [PermissionFlagsBits.BanMembers],
   botPermissions: [PermissionFlagsBits.BanMembers],
   callback: (client, interaction) => {
-    interaction.reply("Banned...");
+    interaction.reply("Ban command nhi dala...");
   },
 };
