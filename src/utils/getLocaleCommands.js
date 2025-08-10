@@ -4,7 +4,7 @@ const getAllFiles = require("./getAllFiles.js");
 module.exports = (exceptions = []) => {
   let localCommands = [];
   const commandCategories = getAllFiles(
-    path.join(__dirname, "..", "commands"),
+    path.join(__dirname, "..", "slashCommands"),
     true
   );
   for (const commandCategory of commandCategories) {
