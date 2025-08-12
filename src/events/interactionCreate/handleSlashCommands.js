@@ -1,4 +1,9 @@
-const { developers, testServer } = require("../../../config.json");
+const { MessageFlags } = require("discord.js");
+const {
+  developers,
+  testServer,
+  moderatorRoles,
+} = require("../../../config.json");
 const getLocalCommands = require("../../utils/getLocaleCommands.js");
 
 module.exports = async (client, interaction) => {
@@ -15,9 +20,9 @@ module.exports = async (client, interaction) => {
 
     if (commandObject.devOnly) {
       if (!developers.includes(interaction.member.id)) {
-        interaction.reply({
+        await interaction.reply({
+          flags: MessageFlags.Ephemeral,
           content: "Only developers are allowed to run this command.",
-          ephemeral: true,
         });
         return;
       }
@@ -25,20 +30,35 @@ module.exports = async (client, interaction) => {
 
     if (commandObject.testOnly) {
       if (!(interaction.guide.id === testServer)) {
-        interaction.reply({
+        await interaction.reply({
+          flags: MessageFlags.Ephemeral,
           content: "Commands allowed only on test servers.",
-          ephemeral: true,
         });
         return;
+      }
+    }
+
+    if (commandObject.modsOnly) {
+      let flag = [];
+      for (const modRoleId of moderatorRoles) {
+        const hasModRole = await interaction.member.roles.cache.has(modRoleId);
+        flag.push(hasModRole);
+      }
+      if (!flag.includes(true)) {
+        await interaction.reply({
+          flags: MessageFlags.Ephemeral,
+          content: "User doesn't have bot-moderator role.",
+        });
+        flag = null;
       }
     }
 
     if (commandObject.permissionsRequired?.length) {
       for (const permission of commandObject.permissionsRequired) {
         if (!interaction.member.permissions.has(permission)) {
-          interaction.reply({
+          await interaction.reply({
+            flags: MessageFlags.Ephemeral,
             content: "User has insufficient permissions.",
-            ephemeral: true,
           });
           break;
         }
@@ -50,17 +70,19 @@ module.exports = async (client, interaction) => {
         const bot = interaction.guild.members.me;
 
         if (!bot.permissions.has(permission)) {
-          interaction.reply({
+          await interaction.reply({
+            flags: MessageFlags.Ephemeral,
             content: `I don't have ${permission} permission.`,
-            ephemeral: true,
           });
           break;
         }
       }
     }
 
+    if (interaction.replied) return;
+
     await commandObject.callback(client, interaction);
   } catch (error) {
-    console.log(`Commands Handle Error: ${error}`);
+    console.log(`slashCommands-handler error: ${error}`);
   }
 };
