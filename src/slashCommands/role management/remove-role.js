@@ -22,7 +22,11 @@ module.exports = {
     },
   ],
   permissionsRequired: [PermissionFlagsBits.Administrator],
-  botPermissions: [PermissionFlagsBits.ManageRoles],
+  botPermissions: [
+    PermissionFlagsBits.ManageRoles,
+    PermissionFlagsBits.ViewChannel,
+    PermissionFlagsBits.SendMessages,
+  ],
   callback: async (client, interaction) => {
     try {
       const roleId = interaction.options.get("role").value;

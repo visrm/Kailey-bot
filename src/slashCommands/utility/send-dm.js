@@ -23,7 +23,10 @@ module.exports = {
       required: true,
     },
   ],
-  permissionsRequired: [PermissionFlagsBits.ManageRoles],
+  permissionsRequired: [
+    PermissionFlagsBits.ManageRoles,
+    PermissionFlagsBits.UseApplicationCommands,
+  ],
   botPermissions: [PermissionFlagsBits.SendMessages],
   callback: async (client, interaction) => {
     const targetUser = interaction.options.getUser("user");

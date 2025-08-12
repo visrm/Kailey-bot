@@ -49,6 +49,7 @@ module.exports = {
       required: true,
     },
   ],
+  permissionsRequired: [PermissionFlagsBits.UseApplicationCommands],
   botPermissions: [
     PermissionFlagsBits.ViewChannel,
     PermissionFlagsBits.MentionEveryone,
