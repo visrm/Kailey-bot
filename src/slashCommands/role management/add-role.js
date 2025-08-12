@@ -128,31 +128,42 @@ module.exports = {
               const targetMember = await interaction.guild.members.cache.get(
                 memberId
               );
+              const memberHasRole = await targetMember.roles.cache.has(roleId);
 
-              if (targetMember) {
-                targetMember.roles
-                  .add(role)
-                  .then(() => {
-                    confirmInteraction.channel.send(
-                      `Successfully added ${role} to ${targetMember.displayName}`
-                    );
-                  })
-                  .catch((error) => {
-                    console.log(
-                      `Error adding role to ${targetMember.user.tag}: `,
-                      error
-                    );
-                    confirmInteraction.channel.send(
-                      `Failed to add ${role} to ${targetMember.displayName}`
-                    );
-                  });
+              if (!targetMember) {
+                return await confirmInteraction.channel.send({
+                  flags: MessageFlags.Ephemeral,
+                  content: `${targetMember.user.username} couldn't be found in the server.`,
+                });
               }
 
-              if (!targetMember)
-                await confirmInteraction.channel.send({
-                  flags: MessageFlags.Ephemeral,
-                  content: `${targetMember.username} couldn't be found in the server.`,
-                });
+              if (targetMember) {
+                const targetMemberId = targetMember.user.id;
+                
+                if (!memberHasRole)
+                  targetMember.roles
+                    .add(role)
+                    .then(() => {
+                      confirmInteraction.channel.send(
+                        `Successfully added ${role} to <@${targetMemberId}>`
+                      );
+                    })
+                    .catch((error) => {
+                      console.log(
+                        `Error adding role to ${targetMemberId}: `,
+                        error
+                      );
+                      confirmInteraction.channel.send(
+                        `Failed to add ${role} to <@${targetMemberId}>`
+                      );
+                    });
+
+                if (memberHasRole)
+                  await confirmInteraction.channel.send({
+                    flags: MessageFlags.Ephemeral,
+                    content: `<@${targetMemberId}> already has that role.`,
+                  });
+              }
             });
             await confirmInteraction.followUp({
               content: "Role added successfully",

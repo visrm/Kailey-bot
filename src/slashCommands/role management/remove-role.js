@@ -128,31 +128,42 @@ module.exports = {
               const targetMember = await interaction.guild.members.cache.get(
                 memberId
               );
+              const memberHasRole = await targetMember.roles.cache.has(roleId);
 
-              if (targetMember) {
-                targetMember.roles
-                  .remove(role)
-                  .then(() => {
-                    confirmInteraction.channel.send(
-                      `Successfully removed ${role} to ${targetMember.displayName}`
-                    );
-                  })
-                  .catch((error) => {
-                    console.log(
-                      `Error removing role to ${targetMember.user.tag}: `,
-                      error
-                    );
-                    confirmInteraction.channel.send(
-                      `Failed to remove ${role} to ${targetMember.displayName}`
-                    );
-                  });
+              if (!targetMember) {
+                return await confirmInteraction.channel.send({
+                  flags: MessageFlags.Ephemeral,
+                  content: `${targetMember.user.username} couldn't be found in the server.`,
+                });
               }
 
-              if (!targetMember)
-                await confirmInteraction.channel.send({
-                  flags: MessageFlags.Ephemeral,
-                  content: `${targetMember.username} couldn't be found in the server.`,
-                });
+              if (targetMember) {
+                const targetMemberId = targetMember.user.id;
+
+                if (memberHasRole)
+                  targetMember.roles
+                    .remove(role)
+                    .then(() => {
+                      confirmInteraction.channel.send(
+                        `Successfully removed ${role} from <@${targetMemberId}>`
+                      );
+                    })
+                    .catch((error) => {
+                      console.log(
+                        `Error removing role from ${targetMemberId}: `,
+                        error
+                      );
+                      confirmInteraction.channel.send(
+                        `Failed to remove ${role} from <@${targetMemberId}>`
+                      );
+                    });
+
+                if (!memberHasRole)
+                  await confirmInteraction.channel.send({
+                    flags: MessageFlags.Ephemeral,
+                    content: `<@${targetMemberId}> doesn't have that role.`,
+                  });
+              }
             });
             await confirmInteraction.followUp({
               content: "Role removed successfully",
