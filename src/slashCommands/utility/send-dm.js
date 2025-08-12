@@ -7,7 +7,8 @@ const {
 module.exports = {
   name: "send-dm",
   description: "Sends a DM Message",
-  devOnly: true,
+  deleted: false,
+  devOnly: false,
   options: [
     {
       name: "user",
@@ -52,10 +53,6 @@ module.exports = {
             content: `successfully sent DM to ${targetMember}.`,
           });
         } catch (error) {
-          console.log(
-            `Failed to send DM message to ${targetUser.username}.`,
-            error
-          );
           await interaction.reply({
             flags: MessageFlags.Ephemeral,
             content: `Failed to send DM to ${targetUser.username}.They might have DMs disabled.`,

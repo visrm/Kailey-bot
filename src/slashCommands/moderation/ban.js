@@ -6,6 +6,9 @@ const {
 module.exports = {
   name: "ban",
   description: "Bans a user.",
+  deleted: false,
+  devOnly: true,
+  testOnly: true,
   options: [
     {
       name: "target",
