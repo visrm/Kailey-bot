@@ -24,4 +24,4 @@ client.commands = new Collection();
 eventHandler(client);
 
 // Log in to Discord with your client's token
-client.login(process.env.DISCORD_BOT_TOKEN);
+client.login(process.env.BOT_TOKEN);
