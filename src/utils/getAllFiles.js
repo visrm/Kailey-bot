@@ -10,12 +10,10 @@ module.exports = (directory, foldersOnly = false) => {
     // append file path with file name
     const filePath = path.join(directory, file.name);
 
-    //if foldersOnly = true
-    if (foldersOnly) {
-      if (file.isDirectory()) fileNames.push(filePath);
-    } else {
-      if (file.isFile()) fileNames.push(filePath);
-    }
+    if (foldersOnly && file.isDirectory()) fileNames.push(filePath);
+ 
+    if (!foldersOnly && file.isFile()) fileNames.push(filePath);
+    
   }
 
   return fileNames;

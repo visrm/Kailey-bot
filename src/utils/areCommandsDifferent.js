@@ -5,11 +5,7 @@ module.exports = (existingCommand, localCommand) => {
         (choice) => choice.name === localChoice.name
       );
 
-      if (!existingChoice) {
-        return true;
-      }
-
-      if (localChoice.value !== existingChoice.value) {
+      if (!existingChoice || (localChoice.value !== existingChoice.value)) {
         return true;
       }
     }
@@ -22,16 +18,12 @@ module.exports = (existingCommand, localCommand) => {
         (option) => option.name === localOption.name
       );
 
-      if (!existingOption) {
-        return true;
-      }
-
       if (
+        !existingOption ||
         localOption.description !== existingOption.description ||
         localOption.type !== existingOption.type ||
         (localOption.required || false) !== existingOption.required ||
-        (localOption.choices?.length || 0) !==
-          (existingOption.choices?.length || 0) ||
+        (localOption.choices?.length || 0) !== (existingOption.choices?.length || 0) ||
         areChoicesDifferent(localOption.choices || [], existingOption.choices || [])
       ) {
         return true;
